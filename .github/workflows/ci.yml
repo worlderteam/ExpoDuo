@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test -- --ci
+      # Trunk-based development: tests in preview mode too, and no unshipped code in release (RS-3, RS-4)
+      - run: npm run test:preview -- --ci
+      - run: npm run check:release
+      # SEC-6: a high-severity advisory in a runtime dependency blocks the merge
+      - run: npm audit --omit=dev --audit-level=high

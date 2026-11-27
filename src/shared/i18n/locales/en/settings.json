@@ -1,0 +1,19 @@
+{
+  "title": "Settings",
+  "appearance": "Appearance",
+  "appearance_hint": "System follows the light or dark setting on this device.",
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": "Language",
+  "language_options": {
+    "system": "Device",
+    "en": "English",
+    "id": "Indonesia"
+  },
+  "account": "Account",
+  "signed_in_as": "Signed in as {{name}}",
+  "version": "Version {{version}} ({{variant}})"
+}

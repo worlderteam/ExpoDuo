@@ -1,0 +1,19 @@
+{
+  "title": "Pengaturan",
+  "appearance": "Tampilan",
+  "appearance_hint": "Sistem mengikuti pengaturan terang atau gelap di perangkat ini.",
+  "theme": {
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "language": "Bahasa",
+  "language_options": {
+    "system": "Perangkat",
+    "en": "English",
+    "id": "Indonesia"
+  },
+  "account": "Akun",
+  "signed_in_as": "Masuk sebagai {{name}}",
+  "version": "Versi {{version}} ({{variant}})"
+}

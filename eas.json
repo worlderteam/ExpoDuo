@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "development"
+      }
+    },
+    "qa": {
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "qa",
+        "FEATURES_PREVIEW": "true"
+      }
+    },
+    "uat": {
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "uat"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "APP_VARIANT": "production"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Worlder App",
+  "slug": "worlder-app",
+  "scheme": "worlderapp",
+  "bundleId": "com.worlder.app",
+  "version": "1.0.0"
+}

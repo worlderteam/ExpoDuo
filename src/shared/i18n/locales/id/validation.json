@@ -1,0 +1,6 @@
+{
+  "required": "Wajib diisi",
+  "invalid_email": "Masukkan alamat email yang valid",
+  "password_too_short": "Gunakan minimal 8 karakter",
+  "invalid_credentials": "Email atau kata sandi salah"
+}

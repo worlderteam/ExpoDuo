@@ -1,0 +1,17 @@
+{
+  "save": "Simpan",
+  "cancel": "Batal",
+  "retry": "Coba lagi",
+  "keep": "Tetap",
+  "settings": "Pengaturan",
+  "errors": {
+    "network": "Tidak dapat terhubung. Periksa koneksi internet Anda, lalu coba lagi.",
+    "unknown": "Terjadi kesalahan. Coba lagi sebentar lagi.",
+    "session_expired": "Sesi Anda telah berakhir. Silakan masuk kembali."
+  },
+  "not_found": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Tautan ini tidak mengarah ke halaman mana pun di aplikasi.",
+    "go_home": "Ke beranda"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "required": "This field is required",
+  "invalid_email": "Enter a valid email address",
+  "password_too_short": "Use at least 8 characters",
+  "invalid_credentials": "Email or password is incorrect"
+}

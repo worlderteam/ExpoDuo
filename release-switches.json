@@ -1,0 +1,4 @@
+{
+  "order-search": { "ship": false, "owner": "@mobile", "removeBy": "1.2.0" },
+  "order-row-v2": { "ship": false, "owner": "@mobile", "removeBy": "1.2.0" }
+}
