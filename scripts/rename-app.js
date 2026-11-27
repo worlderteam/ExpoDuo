@@ -46,9 +46,12 @@ function main() {
   fs.writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 
   console.log(`Renamed to "${args.name}" (${args['bundle-id']}).`);
+  console.log('Next:');
   console.log(
-    'Next: update the API URLs and link hosts in app.config.ts, then run `npm run prebuild`.',
+    "  - Set each channel's API_URL and LINK_HOST in env/<channel>.env (public values only).",
   );
+  console.log(`  - Deep links now use ${args.scheme}:// (try: npm run open-link -- /settings).`);
+  console.log('  - Run `npm run prebuild` (or rebuild with `npm run ios` / `npm run android`).');
 }
 
 main();

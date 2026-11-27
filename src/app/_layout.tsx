@@ -5,6 +5,7 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { AppProviders } from '@/bootstrap/AppProviders';
 import { bootstrap } from '@/bootstrap/bootstrap';
+import { useOpenPendingLinkAfterSignIn } from '@/bootstrap/deepLinks';
 import { useSessionStatus } from '@/features/auth';
 import { Button, LoadingState, Screen } from '@/shared/ui';
 
@@ -23,8 +24,17 @@ export default function RootLayout() {
 function RootNavigator() {
   // The one allowed useUnistyles() (STY-6 exception): navigator options take plain values.
   const { theme, rt } = useUnistyles();
-  const { t } = useTranslation(['orders', 'settings', 'auth']);
+  const { t } = useTranslation([
+    'home',
+    'settings',
+    'auth',
+    // #region demo
+    'orders',
+    // #endregion demo
+    // @new-feature:layout-namespaces
+  ]);
   const status = useSessionStatus();
+  useOpenPendingLinkAfterSignIn(status);
 
   if (status === 'checking') {
     return (
@@ -45,13 +55,18 @@ function RootNavigator() {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
+        {/* Signed-in screens. A route not listed in a group is NOT protected: list every one. */}
         <Stack.Protected guard={status === 'signedIn'}>
           <Stack.Screen
             name="index"
-            options={{ title: t('orders:title'), headerRight: SettingsButton }}
+            options={{ title: t('home:title'), headerRight: SettingsButton }}
           />
-          <Stack.Screen name="orders/[orderId]" options={{ title: t('orders:details_title') }} />
           <Stack.Screen name="settings" options={{ title: t('settings:title') }} />
+          {/* #region demo */}
+          <Stack.Screen name="orders/index" options={{ title: t('orders:title') }} />
+          <Stack.Screen name="orders/[orderId]" options={{ title: t('orders:details_title') }} />
+          {/* #endregion demo */}
+          {/* @new-feature:layout-screens */}
         </Stack.Protected>
         <Stack.Protected guard={status === 'signedOut'}>
           <Stack.Screen name="sign-in" options={{ title: t('auth:title'), headerShown: false }} />

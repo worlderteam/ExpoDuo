@@ -1,0 +1,27 @@
+# Keeps the boilerplate's own tooling honest: after `npm run reset-project` and
+# `npm run new:feature`, the project must still pass every check. Deleted by reset-project.
+name: Boilerplate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  new-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rename -- --name "Acme Chat" --slug acme-chat --scheme acmechat --bundle-id com.acme.chat
+      - run: npm run reset-project -- --yes
+      - run: npm run new:feature chat
+      - run: npm run new:feature support-ticket -- --shipped
+      - run: npm run check
+      - run: npm run check:release
+        env:
+          CHECK_PLATFORMS: android

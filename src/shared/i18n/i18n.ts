@@ -2,33 +2,11 @@ import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import enAuth from './locales/en/auth.json';
-import enCommon from './locales/en/common.json';
-import enOrders from './locales/en/orders.json';
-import enSettings from './locales/en/settings.json';
-import enValidation from './locales/en/validation.json';
-import idAuth from './locales/id/auth.json';
-import idCommon from './locales/id/common.json';
-import idOrders from './locales/id/orders.json';
-import idSettings from './locales/id/settings.json';
-import idValidation from './locales/id/validation.json';
+import * as en from './locales/en';
+import * as id from './locales/id';
 
-export const resources = {
-  en: {
-    common: enCommon,
-    validation: enValidation,
-    auth: enAuth,
-    orders: enOrders,
-    settings: enSettings,
-  },
-  id: {
-    common: idCommon,
-    validation: idValidation,
-    auth: idAuth,
-    orders: idOrders,
-    settings: idSettings,
-  },
-} as const;
+// Namespaces per language come from locales/<language>/index.ts.
+export const resources = { en, id } as const;
 
 export type Language = keyof typeof resources;
 export const LANGUAGES = Object.keys(resources) as Language[];

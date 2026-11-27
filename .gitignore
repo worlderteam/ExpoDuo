@@ -30,8 +30,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# local env files: personal overrides, never committed (channel config lives in env/)
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo

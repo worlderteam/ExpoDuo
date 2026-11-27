@@ -1,3 +1,4 @@
+// Demo route (removed by `npm run reset-project`).
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';

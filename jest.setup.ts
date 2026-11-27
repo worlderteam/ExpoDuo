@@ -3,6 +3,15 @@ import { initI18n } from './src/shared/i18n/i18n';
 import 'react-native-unistyles/mocks';
 import './src/shared/theme/unistyles';
 
+// Constants.expoConfig comes from the real app.config.ts (development channel), so tests
+// run against the same validated config as the app.
+jest.mock('expo-constants', () => {
+  const actual = jest.requireActual('expo-constants');
+  const appConfig = jest.requireActual('./app.config').default;
+  const expoConfig = appConfig({ config: {} });
+  return { ...actual, __esModule: true, default: { ...actual.default, expoConfig } };
+});
+
 // expo-secure-store has no Jest implementation: an in-memory stand-in.
 jest.mock('expo-secure-store', () => {
   const store = new Map<string, string>();

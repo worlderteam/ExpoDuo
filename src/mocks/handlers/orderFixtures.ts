@@ -1,4 +1,4 @@
-// Dev-only sample data. Plain JSON, like a real server would send.
+// Demo: dev-only sample data for the orders example. Plain JSON, like a real server would send.
 export type OrderFixture = {
   id: string;
   number: string;

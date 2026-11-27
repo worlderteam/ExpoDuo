@@ -1,0 +1,13 @@
+{
+  "title": "Home",
+  "greeting": "Hi, {{name}}",
+  "welcome": "Welcome",
+  "intro": "You are signed in. This screen is the starting point of your app.",
+  "demo": {
+    "title": "Example app",
+    "body": "Orders shows every pattern working together: data fetching, a mutation, release switches and deep links.",
+    "open_orders": "Open orders",
+    "deep_link_title": "Try a deep link",
+    "deep_link_body": "With the app running on a simulator or emulator, run this in a terminal. Sign out first to see the link wait for sign-in."
+  }
+}

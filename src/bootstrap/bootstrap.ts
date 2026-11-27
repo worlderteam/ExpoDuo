@@ -17,7 +17,7 @@ export function bootstrap() {
 
   initI18n(getStartupLanguage());
 
-  if (!env.apiUrl) setHttpTransport(mockTransport);
+  if (env.usesMockApi) setHttpTransport(mockTransport);
   connectQueryClientToDevice();
 
   // Every session end (sign-out, expired refresh) resets the app in one place (DF-5, RQ-12).

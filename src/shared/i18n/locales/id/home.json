@@ -1,0 +1,13 @@
+{
+  "title": "Beranda",
+  "greeting": "Hai, {{name}}",
+  "welcome": "Selamat datang",
+  "intro": "Anda sudah masuk. Layar ini adalah titik awal aplikasi Anda.",
+  "demo": {
+    "title": "Contoh aplikasi",
+    "body": "Pesanan menunjukkan semua pola bekerja bersama: pengambilan data, mutasi, release switch, dan deep link.",
+    "open_orders": "Buka pesanan",
+    "deep_link_title": "Coba deep link",
+    "deep_link_body": "Saat aplikasi berjalan di simulator atau emulator, jalankan perintah ini di terminal. Keluar dulu untuk melihat tautan menunggu sampai Anda masuk."
+  }
+}

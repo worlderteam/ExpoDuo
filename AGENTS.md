@@ -39,4 +39,12 @@ npm run check   # type-check + ESLint (zero warnings, layer boundaries) + Jest i
 
 ## App-specific notes
 
+- **Folder READMEs:** every folder has a `README.md` describing its purpose and rules. Read it before adding code there, and update it when you add, rename or remove a file it lists.
+
 <!-- Fill in: backend, anything that differs from the handbook and why. -->
+
+- **Channel config:** public per-channel values live in `env/<channel>.env` → `app.config.ts` (zod-validated) → `extra` → `env` from `src/shared/config/env.ts`. Never read `process.env` in `src/`. Local overrides go in `.env.local` and apply to the development channel only.
+- **New feature:** start with `npm run new:feature <name>`; it wires routes, translations, mocks and the release switch.
+- **Markers:** keep every `@new-feature:` comment (the generator inserts above it). Demo-only code sits between `#region demo` / `#endregion demo` or in `DEMO_PATHS` of `scripts/reset-project.js` (a library only demo code uses goes in `DEMO_DEPENDENCIES`); never put region markers around imports (import sorting moves them).
+- **Deep links:** a path opens from outside the app only if it is in `LINK_ROUTES` (`src/bootstrap/deepLinks.ts`); validate its params in the route file too.
+- **Protected routes:** every signed-in screen must be listed inside the signed-in `Stack.Protected` in `src/app/_layout.tsx`; an unlisted route is reachable while signed out.

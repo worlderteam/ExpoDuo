@@ -17,6 +17,11 @@ export function useSessionStatus() {
   return useSessionStore((state) => state.status);
 }
 
+// For code outside React (deep link handling): the status right now, without subscribing.
+export function getSessionStatus(): SessionStatus {
+  return useSessionStore.getState().status;
+}
+
 export function markSignedIn() {
   useSessionStore.setState({ status: 'signedIn' });
 }
