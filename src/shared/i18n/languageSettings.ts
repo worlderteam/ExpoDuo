@@ -44,7 +44,7 @@ export function useLanguageSettingsActions() {
   return useLanguageSettingsStore((state) => state.actions);
 }
 
-export function resolveLanguage(preference: LanguagePreference): Language {
+function resolveLanguage(preference: LanguagePreference): Language {
   return preference === 'system' ? deviceLanguage() : preference;
 }
 

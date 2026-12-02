@@ -59,7 +59,9 @@ export function FormTextInput<Values extends FieldValues>({
 
 const styles = StyleSheet.create((theme) => ({
   input: {
-    ...theme.typography.body,
+    // No lineHeight: on iOS it pushes a single-line input's text below the vertical center.
+    fontSize: theme.typography.body.fontSize,
+    fontWeight: theme.typography.body.fontWeight,
     minHeight: theme.controlHeight.md,
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.md,

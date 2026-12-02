@@ -11,9 +11,7 @@
   "language_options": {
     "system": "Perangkat",
     "en": "English",
-    "id": "Indonesia"
+    "id": "Bahasa Indonesia"
   },
-  "account": "Akun",
-  "signed_in_as": "Masuk sebagai {{name}}",
   "version": "Versi {{version}} ({{variant}})"
 }

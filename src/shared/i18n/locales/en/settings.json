@@ -11,9 +11,7 @@
   "language_options": {
     "system": "Device",
     "en": "English",
-    "id": "Indonesia"
+    "id": "Bahasa Indonesia"
   },
-  "account": "Account",
-  "signed_in_as": "Signed in as {{name}}",
   "version": "Version {{version}} ({{variant}})"
 }

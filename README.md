@@ -1,6 +1,6 @@
 # Worlder React Native Boilerplate
 
-A React Native app that follows the Worlder React Native handbook (v1.9), with the setup that usually takes weeks already in place: authentication, channels, theming, translations, forms, data fetching, storage and quality gates.
+A React Native app that follows the Worlder React Native handbook (v1.11), with the setup that usually takes weeks already in place: authentication, channels, theming, translations, forms, data fetching, storage and quality gates.
 
 <!-- #region demo -->
 
@@ -189,9 +189,9 @@ src/
     auth/                  sign-in form, session status
     home/                  first screen after sign-in
     settings/              theme, language, sign-out
-    orders/                example feature: list, details, cancel; OrderItem seam        (demo)
-    order-search/          example release-switched feature (unshipped)                 (demo)
-    order-item-v2/          example branch-by-abstraction replacement (unshipped)        (demo)
+    orders/                example feature: list, details, cancel; OrderItem seam       (demo)
+    order-search/          example feature behind a feature switch (unshipped)          (demo)
+    order-item-v2/         example branch-by-abstraction replacement (unshipped)        (demo)
   entities/
     user/                  the signed-in user, used by several features
   shared/
@@ -206,7 +206,7 @@ src/
   mocks/                   development mock API: one handler file per feature
 ```
 
-Every folder has a `README.md` that explains what goes in it, with its files, rules and how to add to it. Start with [`src/README.md`](src/README.md).
+Every main folder has a `README.md` that explains what goes in it, with its files, rules and how to add to it. Start with [`src/README.md`](src/README.md).
 
 <!-- #region demo -->
 

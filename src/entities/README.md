@@ -4,9 +4,9 @@ Business data (nouns) that two or more features use: the user, a product, an acc
 
 ## Entities in this project
 
-| Entity  | Used by        | Exports                                                                |
-| ------- | -------------- | ---------------------------------------------------------------------- |
-| `user/` | home, settings | `responseUserSchema`, `userQueries` (the signed-in user), `UserAvatar` |
+| Entity  | Used by        | Exports                                          |
+| ------- | -------------- | ------------------------------------------------ |
+| `user/` | home, settings | `userQueries` (the signed-in user), `UserAvatar` |
 
 ## Anatomy
 

@@ -31,7 +31,6 @@ const DEMO_PATHS = [
   'src/mocks/handlers/orderFixtures.ts',
   'src/shared/i18n/locales/en/orders.json',
   'src/shared/i18n/locales/id/orders.json',
-  'docs/screenshots',
   // The boilerplate's own tooling: not needed once the project is yours.
   'scripts/reset-project.js',
   '.github/workflows/boilerplate.yml',

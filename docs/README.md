@@ -6,12 +6,6 @@ Guides that are longer than a folder README.
 | -------------------------------- | --------------------------------------------------------------------------------------------- |
 | [`deep-links.md`](deep-links.md) | Making a screen open from a link, testing links, or setting up universal links and App Links. |
 
-<!-- #region demo -->
-
-`screenshots/` holds screenshots of the example app for the main README. Removed by `npm run reset-project`.
-
-<!-- #endregion demo -->
-
 Where else to look:
 
 - The project overview, setup and recipes: [`README.md`](../README.md) in the project root.

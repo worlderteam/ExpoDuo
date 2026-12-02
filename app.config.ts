@@ -49,7 +49,7 @@ function readEnvironment(): Partial<Record<'API_URL' | 'LINK_HOST', string>> {
 }
 
 // The channel file wins over environment variables, so a stray value from the shell or
-// .env.local never overrides a channel file. Tests never read local files.
+// .env.local cannot change a channel that has its own file. Tests never read local files.
 function readEnvFile(fileName: string): Record<string, string | undefined> {
   const file = path.join(__dirname, fileName);
   if (process.env.NODE_ENV === 'test' || !fs.existsSync(file)) {

@@ -85,5 +85,3 @@ export const darkTheme = withTokens(darkColors);
 export const breakpoints = { xs: 0, sm: 380, md: 768, lg: 1024 } as const;
 
 export type AppTheme = ReturnType<typeof withTokens>;
-
-export const COLOR_TOKENS = Object.keys(lightColors) as ColorToken[];

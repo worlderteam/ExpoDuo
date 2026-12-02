@@ -21,7 +21,7 @@ Sign in with **any email** and the password **`password`**. Access tokens expire
 
 ## Adding a handler
 
-A handler returns a response when it recognises the request, or `undefined` to let the next one try:
+A handler returns a response when it recognizes the request, or `undefined` to let the next one try:
 
 ```ts
 export function handleChat({ method, path }: MockRequest): MockResponse | undefined {

@@ -48,12 +48,8 @@ export function getThemePreference(): ThemePreference {
   return useThemeSettingsStore.getState().preference;
 }
 
-export function resetThemeSettings() {
-  useThemeSettingsStore.getState().actions.choosePreference('system');
-}
-
 // Theme changes go through the Unistyles runtime: native views update without React re-renders.
-export function applyThemePreference(preference: ThemePreference) {
+function applyThemePreference(preference: ThemePreference) {
   if (preference === 'system') {
     UnistylesRuntime.setAdaptiveThemes(true);
     return;

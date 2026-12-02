@@ -9,7 +9,7 @@ import * as id from './locales/id';
 export const resources = { en, id } as const;
 
 export type Language = keyof typeof resources;
-export const LANGUAGES = Object.keys(resources) as Language[];
+const LANGUAGES = Object.keys(resources) as Language[];
 
 declare module 'i18next' {
   // Module augmentation requires `interface` (TS-1 exception). Keys become typed (I18N-1).

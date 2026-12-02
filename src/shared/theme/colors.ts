@@ -12,7 +12,7 @@ export type ColorProp = ColorToken | (string & {});
 /** A color computed from the active theme, for cases that need more than a lookup. */
 export type ThemeColorFn = (theme: AppTheme) => string;
 
-export function isColorToken(theme: AppTheme, value: string): value is ColorToken {
+function isColorToken(theme: AppTheme, value: string): value is ColorToken {
   return Object.prototype.hasOwnProperty.call(theme.colors, value);
 }
 

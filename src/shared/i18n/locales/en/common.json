@@ -1,17 +1,14 @@
 {
-  "save": "Save",
   "cancel": "Cancel",
   "retry": "Try again",
   "keep": "Keep",
   "settings": "Settings",
   "errors": {
     "network": "Could not connect. Check your internet connection and try again.",
-    "unknown": "Something went wrong. Try again in a moment.",
-    "session_expired": "Your session expired. Sign in again."
+    "unknown": "Something went wrong. Try again in a moment."
   },
   "not_found": {
     "title": "Page not found",
-    "body": "This link does not lead anywhere in the app.",
-    "go_home": "Go home"
+    "body": "This link does not lead anywhere in the app."
   }
 }

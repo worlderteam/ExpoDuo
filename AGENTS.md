@@ -40,7 +40,7 @@ npm run check   # type-check + ESLint (zero warnings, layer boundaries) + Jest f
 
 ## App-specific notes
 
-- **Folder READMEs:** every folder has a `README.md` describing its purpose and rules. Read it before adding code there, and update it when you add, rename or remove a file it lists.
+- **Folder READMEs:** every main folder has a `README.md` describing its purpose and rules. Read it before adding code there, and update it when you add, rename or remove a file it lists.
 
 <!-- Fill in: backend, anything that differs from the handbook and why. -->
 
