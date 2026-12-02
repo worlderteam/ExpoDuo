@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const pluginQuery = require('@tanstack/eslint-plugin-query');
-const worlderReactNativePropsOrder = require('@worlder/eslint-plugin-react-native');
+const worlderReactNative = require('@worlder/eslint-plugin-react-native');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const reactNative = require('eslint-plugin-react-native');
@@ -108,7 +108,7 @@ module.exports = defineConfig([
     plugins: {
       'react-native': reactNative,
       'simple-import-sort': simpleImportSort,
-      '@worlder/react-native': worlderReactNativePropsOrder,
+      '@worlder/react-native': worlderReactNative,
     },
     rules: {
       // 3 + 5. Structure and imports
