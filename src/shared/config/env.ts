@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { z } from 'zod';
 
-// Public, per-channel config: env/<channel>.env → app.config.ts `extra` → here.
+// Public, per-channel config: .env.<channel> or EAS env → app.config.ts `extra` → here.
 // Never secrets: everything in `extra` ships inside the app.
 const extraSchema = z.object({
   appVariant: z.enum(['development', 'qa', 'uat', 'production']),

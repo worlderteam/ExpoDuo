@@ -4,29 +4,40 @@ Three kinds of link open the app. All of them go through one function before Exp
 sees them: `redirectSystemPath` in `src/app/+native-intent.tsx`, which calls
 `handleIncomingLink()` in `src/bootstrap/deepLinks.ts`.
 
-| Kind                 | Example                                   | Set up by                                                  |
-| -------------------- | ----------------------------------------- | ---------------------------------------------------------- |
-| Custom scheme        | `worlderapp://orders/ord_1042`            | `scheme` in `app.identity.json` (`npm run rename` sets it) |
-| Universal link (iOS) | `https://app.example.com/orders/ord_1042` | `LINK_HOST` in `env/<channel>.env` + a file on your server |
-| App Link (Android)   | same URL                                  | `LINK_HOST` in `env/<channel>.env` + a file on your server |
+| Kind                 | Example                            | Set up by                                                  |
+| -------------------- | ---------------------------------- | ---------------------------------------------------------- |
+| Custom scheme        | `worlderapp://settings`            | `scheme` in `app.identity.json` (`npm run rename` sets it) |
+| Universal link (iOS) | `https://app.example.com/settings` | `LINK_HOST` in `.env.<channel>` + a file on your server    |
+| App Link (Android)   | same URL                           | `LINK_HOST` in `.env.<channel>` + a file on your server    |
 
 ## What happens to a link
 
-1. **Parse.** `worlderapp://orders/ord_1042` and `https://<LINK_HOST>/orders/ord_1042` both
-   become the path `/orders/ord_1042`. An https link for any other host is rejected.
+1. **Parse.** `worlderapp://settings` and `https://<LINK_HOST>/settings` both
+   become the path `/settings`. An https link for any other host is rejected.
 2. **Allowlist (DL-2).** Only paths matching `LINK_ROUTES` in `src/bootstrap/deepLinks.ts` open.
    Anything else goes to `/`. A link is untrusted input, like a form field.
-3. **Validate params again.** The route file checks its params with zod
-   (`src/app/orders/[orderId].tsx`), so a link can never feed a bad id to a screen.
+3. **Validate params again.** A route with params (`src/app/chat/[chatId].tsx`, say) checks
+   them with zod, so a link can never feed a bad id to a screen.
 4. **Wait for sign-in.** If the path needs a session and nobody is signed in, Expo Router's
    protected-route guard shows sign-in, and the link is remembered. Right after sign-in,
    `useOpenPendingLinkAfterSignIn` (called in `src/app/_layout.tsx`) opens it.
 
 On web, the browser URL is the route: `+native-intent` does not run there.
 
+## Linkable paths
+
+Every path in `LINK_ROUTES` (DL-1). Keep this table in step with it.
+
+| Path                                                     | Example                        | Needs sign-in     |
+| -------------------------------------------------------- | ------------------------------ | ----------------- |
+| `/`                                                      | `worlderapp://`                | yes               |
+| `/settings`                                              | `worlderapp://settings`        | yes               |
+| `/orders`                                                | `worlderapp://orders`          | yes <!-- demo --> |
+| `/orders/<orderId>` (`ord_` + lowercase letters, digits) | `worlderapp://orders/ord_1042` | yes <!-- demo --> |
+
 ## Make a screen linkable
 
-Add its path to `LINK_ROUTES`, then add a case to `src/bootstrap/deepLinks.test.ts`:
+Add its path to `LINK_ROUTES` and a row to the table above, then add a case to `src/bootstrap/deepLinks.test.ts`:
 
 ```ts
 { pattern: /^\/chat\/[a-z0-9_]+$/, requiresSession: true },
@@ -37,9 +48,8 @@ Add its path to `LINK_ROUTES`, then add a case to `src/bootstrap/deepLinks.test.
 Run the development app on a simulator or emulator, then:
 
 ```bash
-npm run open-link -- /orders/ord_1042            # iOS simulator if one is booted, else Android
-npm run open-link -- /orders/ord_1042 --android
-npm run open-link -- /settings
+npm run open-link -- /settings            # iOS simulator if one is booted, else Android
+npm run open-link -- /settings --android
 ```
 
 The script reads the scheme from `app.identity.json`, so it keeps working after `npm run rename`.
@@ -49,14 +59,14 @@ app restart, so a cold-start link always shows sign-in first.
 Without the script:
 
 ```bash
-xcrun simctl openurl booted "worlderapp://orders/ord_1042"
-adb shell am start -W -a android.intent.action.VIEW -d "worlderapp://orders/ord_1042"
+xcrun simctl openurl booted "worlderapp://settings"
+adb shell am start -W -a android.intent.action.VIEW -d "worlderapp://settings"
 ```
 
 ## Universal links and App Links
 
 The development channel has no `LINK_HOST`, so only the custom scheme works there. That is
-enough on simulators. For QA, UAT and production, set `LINK_HOST` in `env/<channel>.env`, then
+enough on simulators. For QA, UAT and production, set `LINK_HOST` in `.env.qa` / `.env.uat` / `.env.prod` (or the EAS environment), then
 host two files on that domain, over https, with no redirects:
 
 `https://<LINK_HOST>/.well-known/apple-app-site-association` (no file extension, `application/json`):
@@ -67,7 +77,7 @@ host two files on that domain, over https, with no redirects:
     "details": [
       {
         "appIDs": ["<TEAM_ID>.<bundleId>"],
-        "components": [{ "/": "/orders/*" }, { "/": "/settings" }]
+        "components": [{ "/": "/settings" }]
       }
     ]
   }

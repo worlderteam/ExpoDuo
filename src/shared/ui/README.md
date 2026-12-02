@@ -26,7 +26,7 @@ import { Button, Stack, Text } from '@/shared/ui';
 | `LoadingState`, `EmptyState`, `ErrorState` | Full-area states for loading, no data, and errors with retry.         |
 | `RouteErrorBoundary`                       | Re-export it from a route as `ErrorBoundary` to catch render crashes. |
 
-`layoutVariants.ts` holds shared Unistyles variants (padding, gap, alignment) used by `Stack` and `Box`.
+`layoutVariants.ts` holds shared Unistyles variants (padding, gap, alignment) used by `Stack` and `Box`. `index.ts` exports every component (import from `@/shared/ui`); `Button.test.tsx` is the example component test.
 
 ## Adding a component
 

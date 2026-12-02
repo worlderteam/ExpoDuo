@@ -1,6 +1,6 @@
 import { ApiError } from './ApiError';
 import { httpClient, setHttpTransport } from './httpClient';
-import { setSessionEndHandler } from './session';
+import { endSession, setSessionEndHandler } from './session';
 import { tokens } from './tokens';
 
 import type { HttpTransport } from './httpClient';
@@ -24,6 +24,10 @@ function fakeApi() {
   return calls;
 }
 
+async function waitFor(condition: () => boolean) {
+  while (!condition()) await new Promise((resolve) => setTimeout(resolve, 1));
+}
+
 describe('httpClient token refresh', () => {
   it('refreshes once for concurrent 401s and retries each request once', async () => {
     const calls = fakeApi();
@@ -44,6 +48,43 @@ describe('httpClient token refresh', () => {
 
     await expect(httpClient.get('/me')).rejects.toMatchObject({ code: 'session_expired' });
     expect(onSessionEnd).toHaveBeenCalledWith('session_expired');
+    expect(await tokens.getRefreshToken()).toBeNull();
+  });
+
+  it('keeps the session when the refresh cannot reach the server', async () => {
+    const onSessionEnd = jest.fn();
+    setSessionEndHandler(onSessionEnd);
+    setHttpTransport(async ({ path }) => {
+      if (path === '/auth/refresh') throw new Error('offline');
+      return { status: 401, body: { code: 'unauthorized' } };
+    });
+    await tokens.save({ accessToken: 'old', refreshToken: 'r1' });
+
+    await expect(httpClient.get('/me')).rejects.toMatchObject({ code: 'network_error' });
+    expect(onSessionEnd).not.toHaveBeenCalled();
+    expect(await tokens.getRefreshToken()).toBe('r1');
+  });
+
+  it('does not restore the session when sign-out happens during a refresh', async () => {
+    setSessionEndHandler(jest.fn());
+    let finishRefresh: (() => void) | undefined;
+    setHttpTransport(async ({ path }) => {
+      if (path === '/auth/refresh') {
+        await new Promise<void>((resolve) => {
+          finishRefresh = resolve;
+        });
+        return { status: 200, body: { accessToken: 'new', refreshToken: 'r2' } };
+      }
+      return { status: 401, body: { code: 'unauthorized' } };
+    });
+    await tokens.save({ accessToken: 'old', refreshToken: 'r1' });
+
+    const request = httpClient.get('/me');
+    await waitFor(() => finishRefresh !== undefined);
+    await endSession('signed_out');
+    finishRefresh?.();
+
+    await expect(request).rejects.toMatchObject({ code: 'session_ended' });
     expect(await tokens.getRefreshToken()).toBeNull();
   });
 

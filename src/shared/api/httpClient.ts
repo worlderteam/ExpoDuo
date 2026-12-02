@@ -48,8 +48,11 @@ async function send(request: HttpRequest, isRetry = false): Promise<unknown> {
     if (isRetry) return expireSession();
     try {
       await refreshTokens();
-    } catch {
-      return expireSession();
+    } catch (error) {
+      // Only a refused refresh ends the session. Offline or a server error keeps the tokens,
+      // so the user is not signed out by a tunnel or a 5xx.
+      if (isRefreshRefused(error)) return expireSession();
+      throw error;
     }
     return send(request, true); // retry once with the new token (DF-3)
   }
@@ -86,6 +89,7 @@ export function refreshTokens(): Promise<void> {
 }
 
 async function requestNewTokens(): Promise<void> {
+  const session = tokens.getSessionId();
   const refreshToken = await tokens.getRefreshToken();
   if (!refreshToken) throw new ApiError(401, 'no_refresh_token', 'Not signed in.');
   const body = await send({
@@ -94,13 +98,22 @@ async function requestNewTokens(): Promise<void> {
     body: { refreshToken },
     skipAuth: true,
   });
-  await tokens.save(parseResponse(responseTokenPairSchema, body));
+  const pair = parseResponse(responseTokenPairSchema, body);
+  // Signed out while the refresh was running: do not bring the session back.
+  if (tokens.getSessionId() !== session) throw new ApiError(401, 'session_ended', 'Signed out.');
+  await tokens.save(pair);
+}
+
+function isRefreshRefused(error: unknown): boolean {
+  return error instanceof ApiError && error.isClientError && error.code !== 'session_ended';
 }
 
 async function expireSession(): Promise<never> {
   await endSession('session_expired');
   throw new ApiError(401, 'session_expired', 'The session has expired.');
 }
+
+const REQUEST_TIMEOUT_MS = 30_000;
 
 async function fetchTransport({
   method,
@@ -109,14 +122,31 @@ async function fetchTransport({
   body,
   headers,
 }: Parameters<HttpTransport>[0]) {
-  const response = await fetch(buildUrl(path, params), {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const text = await response.text();
-  const parsed: unknown = text.length > 0 ? JSON.parse(text) : undefined;
-  return { status: response.status, body: parsed };
+  // A stalled request fails as a network error instead of spinning forever.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(buildUrl(path, params), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: controller.signal,
+    });
+    return { status: response.status, body: parseBody(await response.text()) };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// A non-JSON body (an HTML 502 page from a proxy) keeps the real status: an error status becomes
+// `unknown_error`, a success fails the fetcher's zod parse as `invalid_response`.
+function parseBody(text: string): unknown {
+  if (text.length === 0) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
 }
 
 // Built by hand: React Native's URL polyfill does not support every URL API.

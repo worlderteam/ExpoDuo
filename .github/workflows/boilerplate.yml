@@ -14,9 +14,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
+          # The @worlder scope is on the team Verdaccio (.npmrc), which needs a token.
+          registry-url: https://verdaccio.eaterynote.com
+          scope: '@worlder'
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.VERDACCIO_TOKEN }}
       - run: npm run rename -- --name "Acme Chat" --slug acme-chat --scheme acmechat --bundle-id com.acme.chat
       - run: npm run reset-project -- --yes
       - run: npm run new:feature chat
@@ -25,3 +30,4 @@ jobs:
       - run: npm run check:release
         env:
           CHECK_PLATFORMS: android
+          API_URL: https://api.example.com

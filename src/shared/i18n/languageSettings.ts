@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 
-import { zustandStorage } from '@/shared/storage/storage';
+import { persistStorage } from '@/shared/zustand/persistStorage';
 
 import { deviceLanguage, i18n } from './i18n';
 
@@ -30,7 +30,7 @@ const useLanguageSettingsStore = create<LanguageSettingsState>()(
     {
       name: 'language-settings',
       version: 1,
-      storage: createJSONStorage(() => zustandStorage),
+      storage: persistStorage,
       partialize: (state) => ({ preference: state.preference }),
     },
   ),

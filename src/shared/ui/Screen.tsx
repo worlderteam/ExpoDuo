@@ -17,7 +17,13 @@ export function Screen({ children, isScrollable = false, hasHeader = true }: Scr
 
   if (isScrollable) {
     return (
-      <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.content}
+        // A tap on a button while the keyboard is open presses it (not only closes the keyboard).
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         {children}
       </ScrollView>
     );

@@ -30,7 +30,7 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files: personal overrides, never committed (channel config lives in env/)
+# channel config (.env.dev, .env.qa, .env.uat, .env.prod): local only, see .env.example
 .env
 .env.*
 !.env.example

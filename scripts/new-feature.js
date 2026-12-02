@@ -1,6 +1,6 @@
 // Scaffolds a feature that already follows the handbook. Usage:
-//   npm run new:feature chat                 behind a release switch (unfinished work, the default)
-//   npm run new:feature chat -- --shipped    no release switch: in every build right away
+//   npm run new:feature chat                 behind a feature switch, on for development and qa only
+//   npm run new:feature chat -- --shipped    no feature switch: in every build right away
 //
 // Creates src/features/<name> (zod schema → fetcher → query factory → screen + test), the
 // translations in en and id, a mock API handler, and a signed-in route at /<name>.
@@ -151,9 +151,9 @@ export { ${pascal}Screen } from './screens/${pascal}Screen';
 `
     : `import { ${pascal}Screen } from './screens/${pascal}Screen';
 
-// Release switch "${name}" (release-switches.json): unfinished work merged to main (handbook 23.5).
-// While "ship" is false, Metro and Jest replace this file with src/features/_disabled.ts in release
-// mode, so none of this code is in a UAT or production bundle. Ship it with "ship": true.
+// Feature switch "${name}" (features.json): unfinished work merged to main (handbook 23.5).
+// In every channel where its "env" value is false, Metro and Jest replace this file with
+// src/features/_disabled.ts, so none of this code is in that bundle. Ship it with "production": true.
 const api = { ${pascal}Screen };
 
 export const release: typeof api | null = api;
@@ -177,7 +177,7 @@ export { RouteErrorBoundary as ErrorBoundary } from '@/shared/ui';
 export default function ${pascal}Route() {
   const { t } = useTranslation();
 
-  // Release switch off (UAT and production until shipped): the route shows "not found".
+  // Feature switch off for this channel (UAT and production until shipped): the route shows "not found".
   if (!${camel}) {
     return (
       <Screen>
@@ -275,12 +275,17 @@ for (const [file, marker, insertion] of edits) {
 
 const touched = [...Object.keys(files), ...new Set(edits.map(([file]) => file))];
 if (!isShipped) {
-  const switchesPath = path.join(ROOT, 'release-switches.json');
-  const switches = JSON.parse(fs.readFileSync(switchesPath, 'utf8'));
+  const featuresPath = path.join(ROOT, 'features.json');
+  const features = JSON.parse(fs.readFileSync(featuresPath, 'utf8'));
   const [major, minor] = require('../app.identity.json').version.split('.').map(Number);
-  switches[name] = { ship: false, owner: '@mobile', removeBy: `${major}.${minor + 2}.0` };
-  fs.writeFileSync(switchesPath, `${JSON.stringify(switches, null, 2)}\n`);
-  touched.push('release-switches.json');
+  features[name] = {
+    description: `TODO: what ${title} adds`,
+    owner: '@devname',
+    removeBy: `${major}.${minor + 2}.0`,
+    env: { development: true, qa: true, uat: false, production: false },
+  };
+  fs.writeFileSync(featuresPath, `${JSON.stringify(features, null, 2)}\n`);
+  touched.push('features.json');
 }
 
 // Sort imports and exports, then format, so the result passes `npm run check` as is.
@@ -292,7 +297,7 @@ execSync(`npx eslint --fix ${quoted.replace(/"[^"]+\.json"/g, '')}`, {
 execSync(`npx prettier --write ${quoted}`, { cwd: ROOT, stdio: 'ignore' });
 
 console.log(
-  `\nCreated the "${name}" feature at /${name}${isShipped ? '' : ', behind a release switch'}:`,
+  `\nCreated the "${name}" feature at /${name}${isShipped ? '' : ', behind a feature switch (on for development and qa)'}:`,
 );
 for (const file of Object.keys(files)) console.log(`  ${file}`);
 console.log('\nNext:');
@@ -305,7 +310,10 @@ console.log(
 );
 if (!isShipped) {
   console.log(
-    `  - See it with \`npm run start:preview\`; ship it with "ship": true in release-switches.json.`,
+    `  - In features.json, replace "@devname" with your handle and write the description.`,
+  );
+  console.log(
+    `  - Turn it on per channel in features.json ("env"); ship it with "production": true.`,
   );
 }
 console.log('  - Restart Metro with --clear, then run `npm run check`.');

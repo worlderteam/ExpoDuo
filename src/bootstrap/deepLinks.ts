@@ -10,7 +10,7 @@ import type { SessionStatus } from '@/features/auth';
 // Deep links (handbook DL-1, DL-2). Every link from outside the app (custom scheme, universal
 // link, App Link, notification) goes through src/app/+native-intent.tsx, which calls
 // handleIncomingLink(). A link is untrusted input: only paths listed here open, anything else
-// goes home. Route files validate params again (see src/app/orders/[orderId].tsx).
+// goes home. Route files validate params again (docs/deep-links.md).
 
 type LinkRoute = {
   pattern: RegExp;

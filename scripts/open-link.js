@@ -1,7 +1,7 @@
 // Opens a deep link in the running iOS simulator or Android emulator. Usage:
-//   npm run open-link -- /orders/ord_1042              custom scheme (worlderapp://orders/ord_1042)
-//   npm run open-link -- /orders/ord_1042 --android
-//   npm run open-link -- https://app.example.com/orders/ord_1042   universal link / App Link
+//   npm run open-link -- /settings                     custom scheme (worlderapp://settings)
+//   npm run open-link -- /settings --android
+//   npm run open-link -- https://app.example.com/settings   universal link / App Link
 // The scheme comes from app.identity.json, so this keeps working after `npm run rename`.
 const { execFileSync } = require('node:child_process');
 
@@ -13,9 +13,7 @@ const platform = args.includes('--android') ? 'android' : args.includes('--ios')
 
 if (!target) {
   console.error('Usage: npm run open-link -- <path or URL> [--ios | --android]');
-  console.error(
-    `Example: npm run open-link -- /orders/ord_1042  →  ${identity.scheme}://orders/ord_1042`,
-  );
+  console.error(`Example: npm run open-link -- /settings  →  ${identity.scheme}://settings`);
   process.exit(1);
 }
 

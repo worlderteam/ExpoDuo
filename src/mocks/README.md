@@ -1,6 +1,6 @@
 # src/mocks/
 
-An in-app fake API for development. When `API_URL` is empty (the default in `env/development.env`), `src/bootstrap/bootstrap.ts` swaps the HTTP transport for `mockTransport`, so the app runs without a backend. Release channels (QA, UAT, production) must set a real `https://` URL, so mocks never reach them.
+An in-app fake API for development. When `API_URL` is empty (the default when there is no `.env.dev`), `src/bootstrap/bootstrap.ts` swaps the HTTP transport for `mockTransport`, so the app runs without a backend. Release channels (QA, UAT, production) must set a real `https://` URL, and Metro replaces `mockTransport.ts` with `_disabled.ts` in their bundles, so the mock API is not even shipped (`npm run check:release` proves it).
 
 Sign in with **any email** and the password **`password`**. Access tokens expire after 2 minutes, so the token refresh runs during normal use.
 
@@ -9,6 +9,7 @@ Sign in with **any email** and the password **`password`**. Access tokens expire
 | File                       | Purpose                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `mockTransport.ts`         | Entry point: adds a small delay, handles sign-in and refresh, checks the token, then asks each handler in `protectedHandlers`. |
+| `_disabled.ts`             | The stub Metro uses outside the development channel (`APP_VARIANT`). Throws if called.                                         |
 | `mockHttp.ts`              | Types and helpers for handlers: `ok()`, `error()`, `asRecord()`.                                                               |
 | `handlers/authHandlers.ts` | `/auth/sign-in`, `/auth/refresh`, `/me`.                                                                                       |
 

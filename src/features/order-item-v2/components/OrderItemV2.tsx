@@ -8,7 +8,7 @@ import { formatDate } from '@/shared/lib/formatDate';
 import { formatMoney } from '@/shared/lib/formatMoney';
 import { Badge, Icon, Stack, Text } from '@/shared/ui';
 
-import type { OrderRowProps } from '@/features/orders';
+import type { OrderItemProps } from '@/features/orders';
 
 const STATUS_COLOR = {
   pending: 'warning',
@@ -18,8 +18,8 @@ const STATUS_COLOR = {
   unknown: 'textMuted',
 } as const;
 
-// The new row: a card with the total up front. Same contract as the legacy row (OrderRowProps).
-export function OrderRowV2({ order }: OrderRowProps) {
+// The new item: a card with the total up front. Same contract as the legacy item (OrderItemProps).
+export function OrderItemV2({ order }: OrderItemProps) {
   const router = useRouter();
   const { t, i18n } = useTranslation('orders');
   const totalCents = order.items.reduce(

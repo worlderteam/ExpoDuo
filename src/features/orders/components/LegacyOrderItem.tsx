@@ -11,10 +11,10 @@ import { Stack, Text } from '@/shared/ui';
 
 import { OrderStatusBadge } from './OrderStatusBadge';
 
-import type { OrderRowProps } from './orderRowProps';
+import type { OrderItemProps } from './orderItemProps';
 
-// The current row. Kept until order-row-v2 ships, then deleted with the seam (RS-6).
-export function LegacyOrderRow({ order }: OrderRowProps) {
+// The current item. Kept until order-item-v2 ships, then deleted with the seam (RS-6).
+export function LegacyOrderItem({ order }: OrderItemProps) {
   const router = useRouter();
   const { t, i18n } = useTranslation('orders');
   const itemCount = order.items.reduce((count, item) => count + item.quantity, 0);

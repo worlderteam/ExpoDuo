@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { requestSignInSchema } from '@/features/auth/api/authSchemas';
 import { useSignIn } from '@/features/auth/api/useSignIn';
 import { isApiError } from '@/shared/api/ApiError';
+import { env } from '@/shared/config/env';
 import { Button, FormTextInput, Screen, Stack, Text } from '@/shared/ui';
 
 import type { RequestSignIn } from '@/features/auth/api/authSchemas';
@@ -65,9 +66,12 @@ export function SignInScreen() {
         />
         {serverErrorKey ? <Text color="danger">{t(serverErrorKey, { ns: 'common' })}</Text> : null}
         <Button label={t('submit')} isFullWidth isLoading={isPending} onPress={submitForm} />
-        <Text variant="caption" tone="muted" align="center">
-          {t('hint')}
-        </Text>
+        {/* The mock API's credentials: never shown against a real backend. */}
+        {env.usesMockApi ? (
+          <Text variant="caption" tone="muted" align="center">
+            {t('hint')}
+          </Text>
+        ) : null}
       </Stack>
     </Screen>
   );

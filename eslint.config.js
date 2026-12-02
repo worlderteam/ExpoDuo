@@ -3,16 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const pluginQuery = require('@tanstack/eslint-plugin-query');
+const worlderReactNativePropsOrder = require('@worlder/eslint-plugin-react-native');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const reactNative = require('eslint-plugin-react-native');
 const simpleImportSort = require('eslint-plugin-simple-import-sort');
 const globals = require('globals');
-
-const jsxPropsOrder = require('./eslint-rules/jsx-props-order');
-
-// Local rules for handbook conventions no published plugin covers.
-const worlder = { rules: { 'jsx-props-order': jsxPropsOrder } };
 
 function folders(dir) {
   const full = path.join(__dirname, dir);
@@ -53,8 +49,14 @@ const PUBLIC_ONLY = [
   },
 ];
 
+// Storage goes through src/shared/storage (one MMKV instance, zod-validated reads).
+const NO_MMKV = {
+  group: ['react-native-mmkv'],
+  message: 'Use setItem / getItem from @/shared/storage/storage, or persistStorage for a store.',
+};
+
 function restrict(patterns) {
-  return ['error', { patterns: [NO_PARENT, ...patterns] }];
+  return ['error', { patterns: [NO_PARENT, NO_MMKV, ...patterns] }];
 }
 
 const perFeature = folders('src/features').map((name) => ({
@@ -98,12 +100,16 @@ module.exports = defineConfig([
   pluginQuery.configs['flat/recommended'],
   { ignores: ['dist/*', '.expo/*', 'ios/*', 'android/*', 'node_modules/*', 'coverage/*'] },
   {
-    files: ['*.js', 'scripts/**/*.js', 'plugins/**/*.js', 'eslint-rules/**/*.js'],
+    files: ['*.js', 'scripts/**/*.js', 'plugins/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.jest } },
   },
   {
     files: ['src/**/*.{ts,tsx}', 'index.ts', 'jest.setup.ts'],
-    plugins: { 'react-native': reactNative, 'simple-import-sort': simpleImportSort, worlder },
+    plugins: {
+      'react-native': reactNative,
+      'simple-import-sort': simpleImportSort,
+      '@worlder/react-native': worlderReactNativePropsOrder,
+    },
     rules: {
       // 3 + 5. Structure and imports
       'no-restricted-imports': 'off',
@@ -141,10 +147,10 @@ module.exports = defineConfig([
       'func-style': ['error', 'declaration'],
 
       // 8 + 9. React
-      'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary', 'coerce'] }],
+      'react/jsx-no-leaked-render': ['error', { validStrategies: ['coerce', 'ternary'] }], // coerce first: the autofix only adds `!!`
       'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
       // CMP-11: value props → component props (PascalCase) → function props. Autofixable.
-      'worlder/jsx-props-order': 'error',
+      '@worlder/react-native/jsx-props-order': 'error',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
 
@@ -191,6 +197,16 @@ module.exports = defineConfig([
     rules: {
       'import/no-default-export': 'off',
       '@typescript-eslint/no-restricted-imports': restrict([...PUBLIC_ONLY, NO_MOCKS]),
+    },
+  },
+  {
+    // The one place that talks to MMKV.
+    files: ['src/shared/storage/storage.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        { patterns: [NO_PARENT, NO_APP, NO_BOOTSTRAP, NO_MOCKS, NO_FEATURES, NO_ENTITIES] },
+      ],
     },
   },
   {

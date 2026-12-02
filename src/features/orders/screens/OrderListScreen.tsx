@@ -9,7 +9,7 @@ import { StyleSheet } from 'react-native-unistyles';
 import { release as orderSearch } from '@/features/order-search';
 import { orderQueries } from '@/features/orders/api/orderQueries';
 import { OrderStatus } from '@/features/orders/api/orderSchemas';
-import { OrderRow } from '@/features/orders/components/OrderRow';
+import { OrderItem } from '@/features/orders/components/OrderItem';
 import {
   Divider,
   EmptyState,
@@ -72,7 +72,7 @@ function OrderList({ filters, query }: { filters: OrderFilters; query: string })
   if (isPending) return <LoadingState />;
   if (isError) return <ErrorState error={error} onRetry={refetch} />;
 
-  // Release switch: without order-search there is nothing to filter by.
+  // Feature switch: without order-search there is nothing to filter by.
   const visibleOrders = orderSearch ? orderSearch.filterOrders(orders, query) : orders;
 
   return (
@@ -83,7 +83,7 @@ function OrderList({ filters, query }: { filters: OrderFilters; query: string })
       ListEmptyComponent={OrdersEmpty}
       ListFooterComponent={ListBottomSpacer}
       keyExtractor={getOrderKey}
-      renderItem={renderOrderRow}
+      renderItem={renderOrderItem}
       onRefresh={refetch}
     />
   );
@@ -94,8 +94,8 @@ function getOrderKey(order: ResponseOrder) {
   return order.id;
 }
 
-function renderOrderRow({ item }: ListRenderItemInfo<ResponseOrder>) {
-  return <OrderRow order={item} />;
+function renderOrderItem({ item }: ListRenderItemInfo<ResponseOrder>) {
+  return <OrderItem order={item} />;
 }
 
 function OrdersEmpty() {

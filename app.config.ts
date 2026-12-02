@@ -13,26 +13,49 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 // One codebase, four channels (handbook section 23). A channel changes the launcher name and
 // public config only; the bundle ID stays the same, as in the Mobile Release Strategy.
 //
-// Each channel's values live in env/<channel>.env (committed, public values only). The files are
-// in env/ and not named .env.<x> on purpose: Expo loads .env.development / .env.production by
-// NODE_ENV, which would leak production values into a QA build.
+// Each channel's values come from its own gitignored file (examples in .env.example) or, where
+// there is no file (EAS, CI), from environment variables of the same name. The names are short
+// on purpose: Expo itself loads .env.development / .env.production by NODE_ENV, so a QA build
+// would pick up production values.
 const CHANNELS = ['development', 'qa', 'uat', 'production'] as const;
 type Channel = (typeof CHANNELS)[number];
 
+const ENV_FILES: Record<Channel, string> = {
+  development: '.env.dev',
+  qa: '.env.qa',
+  uat: '.env.uat',
+  production: '.env.prod',
+};
+
+// Added to the app name under the icon.
+const NAME_SUFFIXES: Record<Channel, string> = {
+  development: ' Dev',
+  qa: ' QA',
+  uat: ' UAT',
+  production: '',
+};
+
 const channelSchema = z.object({
-  APP_NAME_SUFFIX: z.string().default(''),
   // Empty means the in-app mock API, which only the development channel may use.
-  API_URL: z.union([z.literal(''), z.url({ protocol: /^https?$/ })]),
-  LINK_HOST: z.union([z.literal(''), z.hostname()]),
+  API_URL: z.union([z.literal(''), z.url({ protocol: /^https?$/ })]).default(''),
+  LINK_HOST: z.union([z.literal(''), z.hostname()]).default(''),
 });
 type ChannelConfig = z.infer<typeof channelSchema>;
 
-// Values a developer may override in .env.local or the shell, for the development channel only.
-// Other channels always build from their committed file, so a local value never reaches QA,
-// UAT or production. (Read by name: Expo inlines process.env only for static keys.)
-function readLocalOverrides(): Partial<Record<'API_URL' | 'LINK_HOST', string>> {
-  const overrides = { API_URL: process.env.API_URL, LINK_HOST: process.env.LINK_HOST };
-  return Object.fromEntries(Object.entries(overrides).filter(([, value]) => value !== undefined));
+// Read by name: Expo inlines process.env only for static keys.
+function readEnvironment(): Partial<Record<'API_URL' | 'LINK_HOST', string>> {
+  const values = { API_URL: process.env.API_URL, LINK_HOST: process.env.LINK_HOST };
+  return Object.fromEntries(Object.entries(values).filter(([, value]) => value !== undefined));
+}
+
+// The channel file wins over environment variables, so a stray value from the shell or
+// .env.local never overrides a channel file. Tests never read local files.
+function readEnvFile(fileName: string): Record<string, string | undefined> {
+  const file = path.join(__dirname, fileName);
+  if (process.env.NODE_ENV === 'test' || !fs.existsSync(file)) {
+    return {};
+  }
+  return parseEnv(fs.readFileSync(file, 'utf8'));
 }
 
 function readChannel(): Channel {
@@ -44,38 +67,29 @@ function readChannel(): Channel {
 }
 
 function loadChannelConfig(channel: Channel): ChannelConfig {
-  const file = path.join(__dirname, 'env', `${channel}.env`);
-  const fromFile = parseEnv(fs.readFileSync(file, 'utf8'));
-
-  const overrides = readLocalOverrides();
-  if (channel !== 'development') {
-    for (const key of Object.keys(overrides)) {
-      console.warn(`[app.config] ${key} from your environment is ignored for "${channel}".`);
-    }
-  }
-
-  const parsed = channelSchema.safeParse(
-    channel === 'development' ? { ...fromFile, ...overrides } : fromFile,
-  );
+  const fileName = ENV_FILES[channel];
+  const source = `${fileName} or the ${channel} environment variables`;
+  const parsed = channelSchema.safeParse({ ...readEnvironment(), ...readEnvFile(fileName) });
   if (!parsed.success) {
     const problems = parsed.error.issues.map(
       (issue) => `  ${issue.path.join('.')}: ${issue.message}`,
     );
     throw new Error(
-      `Invalid config for the "${channel}" channel (env/${channel}.env):\n${problems.join('\n')}`,
+      `Invalid config for the "${channel}" channel (${source}):\n${problems.join('\n')}`,
     );
   }
 
   const config = parsed.data;
   if (channel !== 'development' && !config.API_URL.startsWith('https://')) {
     throw new Error(
-      `env/${channel}.env: API_URL must be an https:// URL (mock API is development only).`,
+      `${source}: API_URL must be an https:// URL (mock API is development only). ` +
+        `Create ${fileName} from .env.example, or set API_URL in the EAS environment.`,
     );
   }
   // Once per command: Expo evaluates this file in several processes, which inherit the flag.
   if (config.API_URL.includes('example.com') && !process.env.APP_CONFIG_PLACEHOLDER_WARNED) {
     process.env.APP_CONFIG_PLACEHOLDER_WARNED = 'true';
-    console.warn(`[app.config] env/${channel}.env still uses example.com placeholders.`);
+    console.warn(`[app.config] ${source} still uses example.com placeholders.`);
   }
   return config;
 }
@@ -87,7 +101,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
 
   return {
     ...config,
-    name: `${identity.name}${settings.APP_NAME_SUFFIX}`,
+    name: `${identity.name}${NAME_SUFFIXES[channel]}`,
     slug: identity.slug,
     scheme: identity.scheme,
     version: identity.version,

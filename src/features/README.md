@@ -28,18 +28,18 @@ Only create the folders you need.
 
 **Example app** (removed by `npm run reset-project`):
 
-- `orders/`: list, details, cancel, and the `OrderRow` seam.
-- `order-search/`: unfinished work behind a release switch (not shipped).
-- `order-row-v2/`: replacing live code behind a seam and a release switch (not shipped).
+- `orders/`: list, details, cancel, and the `OrderItem` seam.
+- `order-search/`: unfinished work behind a feature switch (on in development and qa).
+- `order-item-v2/`: replacing live code behind a seam and a feature switch (on in development, qa and uat).
 
 <!-- #endregion demo -->
 
-`_disabled.ts` is not a feature: in release mode it replaces the `index.ts` of every feature whose release switch is off, so that code is left out of the bundle.
+`_disabled.ts` is not a feature: it replaces the `index.ts` of every feature that `features.json` turns off for the channel being built, so that code is left out of the bundle.
 
 ## Adding a feature
 
 ```bash
-npm run new:feature chat                # behind a release switch (unfinished work)
+npm run new:feature chat                # behind a feature switch (on for development and qa)
 npm run new:feature chat -- --shipped   # ships right away
 ```
 
@@ -49,5 +49,5 @@ The generator creates the folder, a route, translations in `en` and `id`, a mock
 
 - Other code imports a feature only through `@/features/<name>`. Inside a feature, files import each other with `@/features/<name>/...`.
 - A feature may use another feature's public API, entities and shared code. It never imports `src/app`, `src/bootstrap` or `src/mocks`.
-- Unfinished work merges to `main` behind a switch in `release-switches.json`. Run `npm run check:release` to prove it is not in the release bundle.
+- Unfinished work merges to `main` behind a switch in `features.json`. Run `npm run check:release` to prove it is not in the production bundle.
 - Data a second feature needs moves to `src/entities/`.

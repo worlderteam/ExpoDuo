@@ -13,8 +13,7 @@
     "qa": {
       "distribution": "internal",
       "env": {
-        "APP_VARIANT": "qa",
-        "FEATURES_PREVIEW": "true"
+        "APP_VARIANT": "qa"
       }
     },
     "uat": {

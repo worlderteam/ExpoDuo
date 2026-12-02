@@ -2,9 +2,9 @@ import { Appearance } from 'react-native';
 
 import { UnistylesRuntime } from 'react-native-unistyles';
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 
-import { zustandStorage } from '@/shared/storage/storage';
+import { persistStorage } from '@/shared/zustand/persistStorage';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 
@@ -30,7 +30,7 @@ const useThemeSettingsStore = create<ThemeSettingsState>()(
     {
       name: 'theme-settings',
       version: 1,
-      storage: createJSONStorage(() => zustandStorage),
+      storage: persistStorage,
       partialize: (state) => ({ preference: state.preference }),
     },
   ),

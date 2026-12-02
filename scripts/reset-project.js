@@ -8,7 +8,9 @@
 // - an `import` / `export ... from` line pointing at a deleted path is removed;
 // - code between `#region demo` and `#endregion demo` comments is removed (never put these
 //   around imports: import sorting moves them); in Markdown use <!-- #region demo -->;
-// - top-level "demo" keys in translation files are removed, release-switches.json is emptied;
+// - in Markdown, a single line ending in `<!-- demo -->` (a table row: put it in the last cell)
+//   or `(demo)` (a line in a code block, such as the folder tree) is removed;
+// - top-level "demo" keys in translation files are removed, features.json is emptied;
 // - libraries only the demo uses (DEMO_DEPENDENCIES) are uninstalled.
 // Every change is planned and checked first; nothing is touched if a check fails.
 // Then the script deletes itself: run it once, right after creating the project.
@@ -22,7 +24,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DEMO_PATHS = [
   'src/features/orders',
   'src/features/order-search',
-  'src/features/order-row-v2',
+  'src/features/order-item-v2',
   'src/app/orders',
   'src/features/home/components/ExampleAppCards.tsx',
   'src/mocks/handlers/orderHandlers.ts',
@@ -44,7 +46,7 @@ const DEMO_DEPENDENCIES = [
 
 // Files that may contain `#region demo` blocks (code, translations and the folder READMEs).
 const SCAN_DIRS = ['src', 'docs', 'scripts', '.github'];
-const SCAN_FILES = ['release-switches.test.ts'];
+const SCAN_FILES = ['features.test.ts', 'README.md', 'AGENTS.md'];
 const REGION = /^\s*(?:\/\/|\{\/\*|<!--)\s*#(end)?region demo\b.*$/;
 
 function listFiles(dir) {
@@ -55,6 +57,15 @@ function listFiles(dir) {
     if (entry.isDirectory()) return listFiles(relative);
     return /\.(tsx?|json|md)$/.test(entry.name) ? [relative] : [];
   });
+}
+
+const DEMO_LINE = /(<!-- demo -->\s*\|?|\s\(demo\))\s*$/;
+
+function dropDemoLines(text) {
+  return text
+    .split('\n')
+    .filter((line) => !DEMO_LINE.test(line))
+    .join('\n');
 }
 
 function stripDemoRegions(file, text) {
@@ -143,7 +154,7 @@ async function main() {
   for (const file of files) {
     const before = fs.readFileSync(path.join(ROOT, file), 'utf8');
     let after = before;
-    if (file.endsWith('.md')) after = stripDemoRegions(file, before);
+    if (file.endsWith('.md')) after = dropDemoLines(stripDemoRegions(file, before));
     else if (file.endsWith('.json')) {
       if (file.includes('/i18n/locales/')) after = dropDemoTranslations(before);
     } else if (file.startsWith('src/') || SCAN_FILES.includes(file)) {
@@ -180,7 +191,7 @@ async function main() {
   }
   for (const [file, content] of changes) fs.writeFileSync(path.join(ROOT, file), content);
 
-  fs.writeFileSync(path.join(ROOT, 'release-switches.json'), '{}\n');
+  fs.writeFileSync(path.join(ROOT, 'features.json'), '{}\n');
 
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
   delete pkg.scripts['reset-project'];
@@ -192,7 +203,7 @@ async function main() {
   }
 
   // Removing lines can leave double blank lines: let Prettier tidy what changed.
-  const touched = [...changes.keys(), 'release-switches.json', 'package.json'];
+  const touched = [...changes.keys(), 'features.json', 'package.json'];
   execSync(`npx prettier --write ${touched.map((file) => JSON.stringify(file)).join(' ')}`, {
     cwd: ROOT,
     stdio: 'ignore',
@@ -205,7 +216,7 @@ async function main() {
   console.log('Next:');
   console.log('  npm run check                 everything still passes');
   console.log('  npm run new:feature <name>    your first feature, already in the standard');
-  console.log('  Restart Metro with --clear (release switches changed).');
+  console.log('  Restart Metro with --clear (features.json changed).');
 }
 
 main().catch((error) => {

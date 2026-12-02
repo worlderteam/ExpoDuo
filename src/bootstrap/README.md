@@ -4,16 +4,16 @@ One-time wiring that connects features to shared services at startup. It is the 
 
 ## Files
 
-| File                | Purpose                                                                                                                                                                                                                                   |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bootstrap.ts`      | Runs once before the first render: starts i18n, switches to the mock API when `API_URL` is empty, connects TanStack Query to app focus and network, and sets what happens when a session ends (clear caches, reset stores, show sign-in). |
-| `AppProviders.tsx`  | React context providers (TanStack Query). There is no theme provider: Unistyles needs none.                                                                                                                                               |
-| `deepLinks.ts`      | Turns an incoming URL into an app path. Only paths in `LINK_ROUTES` open; anything else goes home. A link that needs a session waits until the user signs in.                                                                             |
-| `deepLinks.test.ts` | Tests the parsing, the allowlist and the wait for sign-in.                                                                                                                                                                                |
+| File                | Purpose                                                                                                                                                                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bootstrap.ts`      | Runs once before the first render: starts i18n, switches to the mock API when `API_URL` is empty, connects TanStack Query to app focus and network, and sets what happens when a session ends (clear caches, show sign-in; stores reset through `onSessionEnd`). |
+| `AppProviders.tsx`  | React context providers (TanStack Query). There is no theme provider: Unistyles needs none.                                                                                                                                                                      |
+| `deepLinks.ts`      | Turns an incoming URL into an app path. Only paths in `LINK_ROUTES` open; anything else goes home. A link that needs a session waits until the user signs in.                                                                                                    |
+| `deepLinks.test.ts` | Tests the parsing, the allowlist and the wait for sign-in.                                                                                                                                                                                                       |
 
 ## Deep links
 
-To make a screen openable from a link, add its path (a string or a regex) to `LINK_ROUTES`, then try it:
+To make a screen openable from a link, add a `{ pattern, requiresSession }` entry to `LINK_ROUTES`, then try it:
 
 ```bash
 npm run open-link -- /settings

@@ -4,7 +4,7 @@ import { error } from './mockHttp';
 
 import type { MockHandler, MockRequest, MockResponse } from './mockHttp';
 
-// In-memory API for development without a backend (API_URL empty in env/development.env).
+// In-memory API for development without a backend (API_URL empty: no .env.dev).
 // Wired in bootstrap only. One handler per feature in ./handlers; the first that answers wins.
 const LATENCY_MS = 400;
 
