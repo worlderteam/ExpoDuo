@@ -256,4 +256,4 @@ ESLint enforces the direction: a layer never imports a layer above it, and code 
 
 - **Web is a preview target.** The refresh token is kept in memory there (no secure store on web), and `Alert` dialogs do not show.
 - **Rotation is allowed** (`orientation: 'default'`). Width breakpoints (`xs`, `sm`, `md`, `lg`) and `rt.isLandscape` handle tablets and landscape.
-- **Dependency versions** are pinned and were at least two weeks old when added, except where Expo SDK 58 sets the version. `@hookform/resolvers` stays on 5.9 because 6.0.0 fails to install.
+- **Dependency versions** are pinned and were at least two weeks old when added, except where Expo SDK 58 sets the version. `@hookform/resolvers` stays on 5.9 because 6.0.0 fails to install. Exception: `cross-spawn` 7.1.2 (build tooling, pulled in by Expo and ESLint) was taken days after release because every older version has a critical advisory.
