@@ -1,5 +1,6 @@
 import { handleAuth, handleMe, isAuthorized } from './handlers/authHandlers';
-import { handleOrders } from './handlers/orderHandlers';
+import { handleInbox2 } from './handlers/inbox2Handlers';
+import { handleInbox } from './handlers/inboxHandlers';
 import { error } from './mockHttp';
 
 import type { MockHandler, MockRequest, MockResponse } from './mockHttp';
@@ -11,9 +12,8 @@ const LATENCY_MS = 400;
 // Routes that need a signed-in user. `npm run new:feature` adds its handler above the marker.
 const protectedHandlers: MockHandler[] = [
   handleMe,
-  // #region demo
-  handleOrders,
-  // #endregion demo
+  handleInbox2,
+  handleInbox,
   // @new-feature:mock-handlers
 ];
 

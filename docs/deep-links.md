@@ -6,13 +6,13 @@ sees them: `redirectSystemPath` in `src/app/+native-intent.tsx`, which calls
 
 | Kind                 | Example                            | Set up by                                                  |
 | -------------------- | ---------------------------------- | ---------------------------------------------------------- |
-| Custom scheme        | `worlderapp://settings`            | `scheme` in `app.identity.json` (`npm run rename` sets it) |
+| Custom scheme        | `expoduo://settings`               | `scheme` in `app.identity.json` (`npm run rename` sets it) |
 | Universal link (iOS) | `https://app.example.com/settings` | `LINK_HOST` in `.env.<channel>` + a file on your server    |
 | App Link (Android)   | same URL                           | `LINK_HOST` in `.env.<channel>` + a file on your server    |
 
 ## What happens to a link
 
-1. **Parse.** `worlderapp://settings` and `https://<LINK_HOST>/settings` both
+1. **Parse.** `expoduo://settings` and `https://<LINK_HOST>/settings` both
    become the path `/settings`. An https link for any other host is rejected.
 2. **Allowlist (DL-2).** Only paths matching `LINK_ROUTES` in `src/bootstrap/deepLinks.ts` open.
    Anything else goes to `/`. A link is untrusted input, like a form field.
@@ -28,12 +28,10 @@ On web, the browser URL is the route: `+native-intent` does not run there.
 
 Every path in `LINK_ROUTES` (DL-1). Keep this table in step with it.
 
-| Path                                                     | Example                        | Needs sign-in     |
-| -------------------------------------------------------- | ------------------------------ | ----------------- |
-| `/`                                                      | `worlderapp://`                | yes               |
-| `/settings`                                              | `worlderapp://settings`        | yes               |
-| `/orders`                                                | `worlderapp://orders`          | yes <!-- demo --> |
-| `/orders/<orderId>` (`ord_` + lowercase letters, digits) | `worlderapp://orders/ord_1042` | yes <!-- demo --> |
+| Path        | Example              | Needs sign-in |
+| ----------- | -------------------- | ------------- |
+| `/`         | `expoduo://`         | yes           |
+| `/settings` | `expoduo://settings` | yes           |
 
 ## Make a screen linkable
 
@@ -59,8 +57,8 @@ app restart, so a cold-start link always shows sign-in first.
 Without the script:
 
 ```bash
-xcrun simctl openurl booted "worlderapp://settings"
-adb shell am start -W -a android.intent.action.VIEW -d "worlderapp://settings"
+xcrun simctl openurl booted "expoduo://settings"
+adb shell am start -W -a android.intent.action.VIEW -d "expoduo://settings"
 ```
 
 ## Universal links and App Links

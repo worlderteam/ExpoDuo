@@ -1,7 +1,7 @@
 import { controlHeight, iconSize, opacity, radius, space, typography } from './tokens';
 
 // Semantic color roles. Components ask for a role ("surface", "danger"), never a hue.
-// Values are placeholders: replace them with your brand palette (handbook section 21.3).
+// Values are placeholders: replace them with your brand palette.
 export type ThemeColors = {
   background: string;
   surface: string;
@@ -81,7 +81,8 @@ export const lightTheme = withTokens(lightColors);
 export const darkTheme = withTokens(darkColors);
 
 // Width breakpoints in dp. Registering them turns off the built-in portrait/landscape keys:
-// use rt.isLandscape for orientation (handbook section 10).
+// use rt.isLandscape for orientation.
+// Breakpoints only change spacing and font sizes. One pane or two always comes from useDuoLayout().
 export const breakpoints = { xs: 0, sm: 380, md: 768, lg: 1024 } as const;
 
 export type AppTheme = ReturnType<typeof withTokens>;

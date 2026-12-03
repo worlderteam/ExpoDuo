@@ -1,5 +1,5 @@
 // Opens a deep link in the running iOS simulator or Android emulator. Usage:
-//   npm run open-link -- /settings                     custom scheme (worlderapp://settings)
+//   npm run open-link -- /settings                     custom scheme (expoduo://settings)
 //   npm run open-link -- /settings --android
 //   npm run open-link -- https://app.example.com/settings   universal link / App Link
 // The scheme comes from app.identity.json, so this keeps working after `npm run rename`.

@@ -1,14 +1,13 @@
 {
-  "order-search": {
-    "description": "Search field on the order list",
+  "inboxCompose": {
+    "description": "TODO: what InboxCompose adds",
     "owner": "@devname",
     "removeBy": "1.2.0",
-    "env": { "development": true, "qa": true, "uat": false, "production": false }
-  },
-  "order-item-v2": {
-    "description": "New order item behind the OrderItem seam (branch by abstraction)",
-    "owner": "@devname",
-    "removeBy": "1.2.0",
-    "env": { "development": true, "qa": true, "uat": true, "production": false }
+    "env": {
+      "development": true,
+      "qa": true,
+      "uat": false,
+      "production": false
+    }
   }
 }

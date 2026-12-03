@@ -47,6 +47,14 @@ const PUBLIC_ONLY = [
     group: ['@/entities/*/**'],
     message: 'Import an entity only through @/entities/<name> (STR-2).',
   },
+  {
+    group: ['@/stores/*/**'],
+    message: 'Import a store only through @/stores/<name> (STR-2).',
+  },
+  {
+    group: ['@/data/*/**'],
+    message: 'Import a data only through @/data/<name> (STR-2).',
+  },
 ];
 
 // Storage goes through src/shared/storage (one MMKV instance, zod-validated reads).
@@ -104,6 +112,12 @@ module.exports = defineConfig([
     languageOptions: { globals: { ...globals.node, ...globals.jest } },
   },
   {
+    settings: {
+      'import/resolver': {
+        typescript: { project: './tsconfig.json' },
+        node: true,
+      },
+    },
     files: ['src/**/*.{ts,tsx}', 'index.ts', 'jest.setup.ts'],
     plugins: {
       'react-native': reactNative,

@@ -1,13 +1,14 @@
 {
-  "name": "worlder-react-native-boilerplate",
+  "name": "expo-duo",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "5.9.2",
     "@react-native-community/netinfo": "12.0.1",
-    "@shopify/flash-list": "2.3.2",
     "@tanstack/react-query": "5.104.1",
+    "@worlder/duo": "file:worlder-duo-0.1.0.tgz",
+    "@worlder/duo-router": "file:worlder-duo-router-0.1.0.tgz",
     "expo": "~58.1.0",
     "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.12",
@@ -29,10 +30,10 @@
     "react-native-nitro-modules": "^0.37.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
-    "react-native-unistyles": "3.5.1",
+    "react-native-unistyles": "3.9.0",
     "react-native-web": "~0.21.4",
     "zod": "4.6.7",
-    "zustand": "5.0.15"
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "5.104.1",
@@ -45,6 +46,7 @@
     "babel-preset-expo": "^58.0.18",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^58.0.4",
+    "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-react-native": "5.0.0",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "jest": "^30.5.2",
@@ -60,7 +62,6 @@
     "web": "expo start --web",
     "prebuild": "expo prebuild --clean",
     "rename": "node scripts/rename-app.js",
-    "reset-project": "node scripts/reset-project.js",
     "new:feature": "node scripts/new-feature.js",
     "open-link": "node scripts/open-link.js",
     "typecheck": "tsc --noEmit",

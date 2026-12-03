@@ -22,10 +22,6 @@ type LinkRoute = {
 const LINK_ROUTES: LinkRoute[] = [
   { pattern: /^\/$/, requiresSession: true },
   { pattern: /^\/settings$/, requiresSession: true },
-  // #region demo
-  { pattern: /^\/orders$/, requiresSession: true },
-  { pattern: /^\/orders\/ord_[a-z0-9]+$/, requiresSession: true },
-  // #endregion demo
 ];
 
 const HOME = '/';
@@ -37,7 +33,7 @@ export type IncomingLink = { path: string; requiresSession: boolean };
 
 /**
  * Turns an incoming URL into an app path, or null when it does not belong to this app.
- *   worlderapp://orders/ord_1042            → /orders/ord_1042
+ *   expoduo://orders/ord_1042            → /orders/ord_1042
  *   https://<LINK_HOST>/orders/ord_1042?x=1 → /orders/ord_1042?x=1
  */
 export function toAppPath(url: string, config: LinkConfig): string | null {

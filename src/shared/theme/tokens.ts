@@ -21,11 +21,15 @@ export const radius = {
 } as const;
 
 export const typography = {
-  display: { fontSize: 28, lineHeight: 34, fontWeight: '700', letterSpacing: -0.4 },
-  title: { fontSize: 20, lineHeight: 26, fontWeight: '600', letterSpacing: -0.2 },
+  display: { fontSize: 32, lineHeight: 40, fontWeight: '700' },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
+  heading: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
   body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
-  label: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
-  caption: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
+  bodyStrong: { fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  label: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  labelStrong: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
+  caption: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  small: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
 } as const;
 
 // Buttons and icons share one size scale so they always line up.
@@ -36,6 +40,8 @@ export const opacity = {
   disabled: 0.45,
   pressed: 0.82,
 } as const;
+
+export const maxWidth = { text: 640, form: 560 } as const;
 
 export type SpaceToken = keyof typeof space;
 export type RadiusToken = keyof typeof radius;

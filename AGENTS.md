@@ -48,11 +48,5 @@ npm run check   # type-check + ESLint (zero warnings, layer boundaries) + Jest f
 - **New feature:** start with `npm run new:feature <name>`; it wires routes, translations, mocks and the feature switch.
 - **Markers:** keep every `@new-feature:` comment (the generator inserts above it).
 
-<!-- #region demo -->
-
-- **Demo code:** demo-only code sits between `#region demo` / `#endregion demo` or in `DEMO_PATHS` of `scripts/reset-project.js` (a library only demo code uses goes in `DEMO_DEPENDENCIES`); never put region markers around imports (import sorting moves them).
-
-<!-- #endregion demo -->
-
 - **Deep links:** a path opens from outside the app only if it is in `LINK_ROUTES` (`src/bootstrap/deepLinks.ts`); validate its params in the route file too.
 - **Protected routes:** every signed-in screen must be listed inside the signed-in `Stack.Protected` in `src/app/_layout.tsx`; an unlisted route is reachable while signed out.

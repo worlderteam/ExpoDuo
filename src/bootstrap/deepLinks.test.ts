@@ -23,14 +23,14 @@ beforeEach(() => {
   mockPathname = '/sign-in';
 });
 
-const config = { scheme: 'worlderapp', linkHost: 'app.example.com' };
+const config = { scheme: 'expoduo', linkHost: 'app.example.com' };
 
 describe('toAppPath', () => {
   it.each([
-    ['worlderapp://orders/ord_1042', '/orders/ord_1042'],
-    ['worlderapp:///orders/ord_1042', '/orders/ord_1042'],
-    ['worlderapp://', '/'],
-    ['worlderapp://settings/', '/settings'],
+    ['expoduo://orders/ord_1042', '/orders/ord_1042'],
+    ['expoduo:///orders/ord_1042', '/orders/ord_1042'],
+    ['expoduo://', '/'],
+    ['expoduo://settings/', '/settings'],
     ['https://app.example.com/orders/ord_1042?ref=mail', '/orders/ord_1042?ref=mail'],
     ['https://APP.example.com', '/'],
     ['/orders/ord_1042', '/orders/ord_1042'],
@@ -54,24 +54,16 @@ describe('toAppPath', () => {
 
 describe('resolveIncomingLink', () => {
   it('opens allowed paths and keeps the query string', () => {
-    expect(resolveIncomingLink('worlderapp://settings?from=mail', config)).toEqual({
+    expect(resolveIncomingLink('expoduo://settings?from=mail', config)).toEqual({
       path: '/settings?from=mail',
       requiresSession: true,
     });
   });
 
-  // #region demo
-  it('checks params against the route pattern', () => {
-    expect(resolveIncomingLink('https://app.example.com/orders/ord_1042', config).path).toBe(
-      '/orders/ord_1042',
-    );
-  });
-  // #endregion demo
-
   it.each([
-    'worlderapp://settings/../debug',
-    'worlderapp://orders/ORD_1',
-    'worlderapp://debug-menu',
+    'expoduo://settings/../debug',
+    'expoduo://orders/ORD_1',
+    'expoduo://debug-menu',
     'https://evil.example.com/settings',
   ])('sends %s home', (url) => {
     expect(resolveIncomingLink(url, config)).toEqual({ path: '/', requiresSession: false });

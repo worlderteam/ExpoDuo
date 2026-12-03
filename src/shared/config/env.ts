@@ -20,7 +20,7 @@ export const env = {
   usesMockApi: extra.apiUrl === '',
   /** Universal link / App Link host, or '' when the channel has none. */
   linkHost: extra.linkHost.toLowerCase(),
-  /** Custom URL scheme from app.identity.json, e.g. `worlderapp`. */
+  /** Custom URL scheme from app.identity.json, e.g. `expoduo`. */
   scheme: extra.scheme,
   appVersion: Constants.expoConfig?.version ?? '0.0.0',
   isProduction: extra.appVariant === 'production',

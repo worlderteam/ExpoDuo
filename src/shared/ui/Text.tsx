@@ -43,9 +43,13 @@ const styles = StyleSheet.create((theme) => ({
       variant: {
         display: theme.typography.display,
         title: theme.typography.title,
+        heading: theme.typography.heading,
         body: theme.typography.body,
+        bodyStrong: theme.typography.bodyStrong,
         label: theme.typography.label,
+        labelStrong: theme.typography.labelStrong,
         caption: theme.typography.caption,
+        small: theme.typography.small,
       },
       tone: {
         normal: { color: theme.colors.text },

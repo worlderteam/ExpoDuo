@@ -1,0 +1,9 @@
+{
+  "title": "Inbox",
+  "message_title": "Message",
+  "new_message": "New message",
+  "from": "From {{name}}",
+  "reply_label": "Reply",
+  "reply_placeholder": "Write a reply. Fold the device: it stays.",
+  "not_found": "Message not found"
+}

@@ -1,7 +1,3 @@
-import { release as orderItemV2 } from '@/features/order-item-v2';
-import { LegacyOrderItem } from '@/features/orders/components/LegacyOrderItem';
-import { OrderItem } from '@/features/orders/components/OrderItem';
-
 import features from './features.json';
 
 type Channel = 'development' | 'qa' | 'uat' | 'production';
@@ -41,11 +37,3 @@ test('every entry has a description, owner, removeBy and every channel', () => {
     });
   }
 });
-
-// #region demo
-test('the OrderItem seam uses the legacy item until order-item-v2 is on', () => {
-  const isOn = features['order-item-v2'].env[channel];
-  expect(orderItemV2 !== null).toBe(isOn);
-  expect(OrderItem === LegacyOrderItem).toBe(!isOn);
-});
-// #endregion demo

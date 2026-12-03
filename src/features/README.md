@@ -24,16 +24,6 @@ Only create the folders you need.
 | `home/`     | The first screen after sign-in.         |
 | `settings/` | Theme, language and sign-out.           |
 
-<!-- #region demo -->
-
-**Example app** (removed by `npm run reset-project`):
-
-- `orders/`: list, details, cancel, and the `OrderItem` seam.
-- `order-search/`: unfinished work behind a feature switch (on in development and qa).
-- `order-item-v2/`: replacing live code behind a seam and a feature switch (on in development, qa and uat).
-
-<!-- #endregion demo -->
-
 `_disabled.ts` is not a feature: it replaces the `index.ts` of every feature that `features.json` turns off for the channel being built, so that code is left out of the bundle.
 
 ## Adding a feature

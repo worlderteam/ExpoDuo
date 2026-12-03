@@ -1,8 +1,5 @@
-// Route files stay thin (STR-15): read params, render a feature screen.
-import { HomeScreen } from '@/features/home';
+import { Redirect } from 'expo-router';
 
-export { RouteErrorBoundary as ErrorBoundary } from '@/shared/ui';
-
-export default function HomeRoute() {
-  return <HomeScreen />;
+export default function IndexRoute() {
+  return <Redirect href="/inbox" />;
 }

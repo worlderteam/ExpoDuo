@@ -15,12 +15,6 @@ Route files stay thin. A route reads and validates its params, then renders a sc
 | `sign-in.tsx`        | `/sign-in`: shown while signed out.                                                                      |
 | `settings.tsx`       | `/settings`: theme, language, sign-out.                                                                  |
 
-<!-- #region demo -->
-
-**Example app** (removed by `npm run reset-project`): `orders/index.tsx` is the order list, `orders/[orderId].tsx` the order details.
-
-<!-- #endregion demo -->
-
 ## Adding a route
 
 1. Build the screen in `src/features/<name>/screens/` and export it from the feature's `index.ts`.

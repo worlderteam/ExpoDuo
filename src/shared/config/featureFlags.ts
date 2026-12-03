@@ -13,16 +13,7 @@ type FlagDefinition = {
 // rollouts). Unfinished work uses feature switches instead (features.json), which keep the
 // code out of a channel's bundle entirely (handbook section 23.5).
 // Every flag is declared here (FF-1). Flags never guard security, payments or permissions (FF-2).
-export const featureFlags = {
-  // #region demo
-  orderCancellation: {
-    description: 'Lets customers cancel a pending order',
-    owner: '@devname',
-    removeBy: '2.0.0',
-    defaults: { development: true, qa: true, uat: true, production: true },
-  },
-  // #endregion demo
-} satisfies Record<string, FlagDefinition>;
+export const featureFlags = {} satisfies Record<string, FlagDefinition>;
 
 export type FeatureFlag = keyof typeof featureFlags;
 

@@ -1,0 +1,9 @@
+{
+  "title": "Kotak Masuk",
+  "message_title": "Pesan",
+  "new_message": "Pesan baru",
+  "from": "Dari {{name}}",
+  "reply_label": "Balasan",
+  "reply_placeholder": "Tulis balasan. Lipat perangkat: tetap tersimpan.",
+  "not_found": "Pesan tidak ditemukan"
+}

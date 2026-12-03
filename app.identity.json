@@ -1,7 +1,7 @@
 {
-  "name": "Worlder App",
-  "slug": "worlder-app",
-  "scheme": "worlderapp",
-  "bundleId": "com.worlder.app",
+  "name": "ExpoDuo",
+  "slug": "expo-duo",
+  "scheme": "expoduo",
+  "bundleId": "com.expo.duo",
   "version": "1.0.0"
 }

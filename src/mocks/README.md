@@ -13,12 +13,6 @@ Sign in with **any email** and the password **`password`**. Access tokens expire
 | `mockHttp.ts`              | Types and helpers for handlers: `ok()`, `error()`, `asRecord()`.                                                               |
 | `handlers/authHandlers.ts` | `/auth/sign-in`, `/auth/refresh`, `/me`.                                                                                       |
 
-<!-- #region demo -->
-
-**Example app** (removed by `npm run reset-project`): `handlers/orderHandlers.ts` serves the order endpoints from the sample data in `handlers/orderFixtures.ts`.
-
-<!-- #endregion demo -->
-
 ## Adding a handler
 
 A handler returns a response when it recognizes the request, or `undefined` to let the next one try:

@@ -1,12 +1,6 @@
-# Worlder React Native Boilerplate
+# ExpoDuo
 
 A React Native app that follows the Worlder React Native handbook (v1.11), with the setup that usually takes weeks already in place: authentication, channels, theming, translations, forms, data fetching, storage and quality gates.
-
-<!-- #region demo -->
-
-This is the starting point for every new Worlder React Native app. A small example app (sign-in, home, orders, settings, deep links) shows each pattern working together, and one command removes it when you start your own project.
-
-<!-- #endregion demo -->
 
 | Area                    | What is set up                                                                                                                            | Where                                                      |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -39,26 +33,6 @@ npm login --scope=@worlder --registry=https://verdaccio.eaterynote.com
 
 CI reads the token from the `VERDACCIO_TOKEN` repository secret (see `.github/workflows/README.md`).
 
-<!-- #region demo -->
-
-### Start a new project from this template
-
-```bash
-# GitHub: "Use this template" → new repo, then:
-npm install
-npm run rename -- --name "Acme Chat" --slug acme-chat --scheme acmechat --bundle-id com.acme.chat
-npm run reset-project          # drop the demo, keep the shell
-npm run new:feature chat       # first real feature, already in the standard
-```
-
-What each step does:
-
-- **`rename`** writes `app.identity.json` (name, slug, URL scheme, bundle ID) and the package name, and replaces the old name and URL scheme in the docs, examples and tests. Deep links switch to the new scheme.
-- **`reset-project`** deletes the orders example (features, routes, mock data, translations, feature switches), uninstalls the libraries only the example uses (`@shopify/flash-list`), removes the template-only parts of this README and `AGENTS.md`, and keeps the shell: sign-in, home, settings, deep links, theming, translations, storage, the API client and every quality gate. It asks first, plans every change before touching a file, then deletes itself. Skip it if you want to keep the example around while you learn.
-- **`new:feature <name>`** creates `src/features/<name>` with a zod schema, fetcher, query factory, screen and screen test, English and Indonesian translations, a mock API handler and a signed-in route at `/<name>`. New features start behind a feature switch that is on for `development` and `qa` only (unfinished work merges to `main` switched off for UAT and production); add `-- --shipped` to skip the switch.
-
-<!-- #endregion demo -->
-
 ### Before the first build
 
 1. Set each channel's `API_URL` and `LINK_HOST`: in `.env.qa`, `.env.uat` and `.env.prod` for local builds, and as EAS environment variables for EAS builds (see [Channels and config](#channels-and-config)).
@@ -83,12 +57,12 @@ To use a real backend locally, create `.env.dev` with `API_URL` (the example is 
 
 ## Channels and config
 
-| Channel     | `APP_VARIANT` | Launcher name   | Local config                 | Build                                                               |
-| ----------- | ------------- | --------------- | ---------------------------- | ------------------------------------------------------------------- |
-| Development | `development` | Worlder App Dev | `.env.dev` (none = mock API) | `npm run ios` / `eas build --profile development`                   |
-| QA          | `qa`          | Worlder App QA  | `.env.qa`                    | `eas build --profile qa` (preview locally: `npm run start:preview`) |
-| UAT         | `uat`         | Worlder App UAT | `.env.uat`                   | `eas build --profile uat`                                           |
-| Production  | `production`  | Worlder App     | `.env.prod`                  | `eas build --profile production`                                    |
+| Channel     | `APP_VARIANT` | Launcher name | Local config                 | Build                                                               |
+| ----------- | ------------- | ------------- | ---------------------------- | ------------------------------------------------------------------- |
+| Development | `development` | ExpoDuo Dev   | `.env.dev` (none = mock API) | `npm run ios` / `eas build --profile development`                   |
+| QA          | `qa`          | ExpoDuo QA    | `.env.qa`                    | `eas build --profile qa` (preview locally: `npm run start:preview`) |
+| UAT         | `uat`         | ExpoDuo UAT   | `.env.uat`                   | `eas build --profile uat`                                           |
+| Production  | `production`  | ExpoDuo       | `.env.prod`                  | `eas build --profile production`                                    |
 
 Each channel has two keys, `API_URL` and `LINK_HOST`. `.env.example` has a commented example for every channel file:
 
@@ -108,7 +82,7 @@ All channels share one bundle ID, as in the Mobile Release Strategy, so one devi
 
 ## Deep links
 
-`worlderapp://settings` (and, once `LINK_HOST` is set, `https://<LINK_HOST>/settings`) opens Settings. Every incoming link passes through `src/app/+native-intent.tsx`: it is parsed, checked against an allowlist (`LINK_ROUTES` in `src/bootstrap/deepLinks.ts`), and if it needs a session while nobody is signed in, it waits and opens right after sign-in.
+`expoduo://settings` (and, once `LINK_HOST` is set, `https://<LINK_HOST>/settings`) opens Settings. Every incoming link passes through `src/app/+native-intent.tsx`: it is parsed, checked against an allowlist (`LINK_ROUTES` in `src/bootstrap/deepLinks.ts`), and if it needs a session while nobody is signed in, it waits and opens right after sign-in.
 
 ```bash
 npm run open-link -- /settings     # opens it in the booted iOS simulator or Android emulator
@@ -143,12 +117,6 @@ Everyone merges to `main` daily. Unfinished work is merged too, behind a **featu
 | `FEATURES_ENV=uat npm start`                  | any channel, to see what that build gets |
 | `eas build --profile <channel>`               | that channel                             |
 | `npm test` / `npm run test:preview`           | `production` / `qa`                      |
-
-<!-- #region demo -->
-
-**Try it:** the two demo features show the difference per channel. `order-search` is on in `development` and `qa`; `order-item-v2` is on in `uat` too. Run `npm start`, then `FEATURES_ENV=uat npm start -- --clear`: the search field disappears but the new order item stays. With `FEATURES_ENV=production` both are gone. Examples: a new feature in `src/features/order-search`; branch by abstraction with the `OrderItem` seam in `src/features/orders/components/OrderItem.ts` → `src/features/order-item-v2`.
-
-<!-- #endregion demo -->
 
 | Case                     | How                                                                                                                                          |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -189,9 +157,6 @@ src/
     auth/                  sign-in form, session status
     home/                  first screen after sign-in
     settings/              theme, language, sign-out
-    orders/                example feature: list, details, cancel; OrderItem seam       (demo)
-    order-search/          example feature behind a feature switch (unshipped)          (demo)
-    order-item-v2/         example branch-by-abstraction replacement (unshipped)        (demo)
   entities/
     user/                  the signed-in user, used by several features
   shared/
@@ -207,12 +172,6 @@ src/
 ```
 
 Every main folder has a `README.md` that explains what goes in it, with its files, rules and how to add to it. Start with [`src/README.md`](src/README.md).
-
-<!-- #region demo -->
-
-Demo code is marked: whole demo folders are listed in `scripts/reset-project.js` (`DEMO_PATHS`, and demo-only libraries in `DEMO_DEPENDENCIES`), and demo lines inside shell files sit between `#region demo` and `#endregion demo` comments. Single Markdown lines end in `<!-- demo -->` or `(demo)`.
-
-<!-- #endregion demo -->
 
 Lines marked `@new-feature:` are where `npm run new:feature` wires a feature in; keep them.
 
@@ -239,18 +198,9 @@ ESLint enforces the direction: a layer never imports a layer above it, and code 
 | `npm run check:release`                          | Build the production bundle and fail if code from a switched-off feature is in it (`CHECK_ENV=<channel>` for another channel) |
 | `npm run prebuild`                               | Regenerate `ios/` and `android/` from `app.config.ts` and the plugins                                                         |
 | `npm run rename -- …`                            | Set the app name, slug, scheme and bundle ID                                                                                  |
-| `npm run reset-project`                          | Remove the example app, keep the shell (once, at the start) <!-- demo -->                                                     |
 | `npm run new:feature <name>`                     | Scaffold a feature behind a feature switch (`-- --shipped` for none)                                                          |
 | `npm run open-link -- <path>`                    | Open a deep link in the running simulator or emulator                                                                         |
 | `npm run typecheck` / `lint` / `test` / `format` | One check at a time                                                                                                           |
-
-<!-- #region demo -->
-
-## What has been verified
-
-`npm run check` passes: type-check, lint (layer boundaries tested with deliberate violations) and the tests for both the production and qa channels, covering storage, token refresh, sign-in, translations, order parsing, deep link parsing and the sign-in wait, and the feature switches and channel detection. The props-order lint rule is tested in its own package, `@worlder/eslint-plugin-react-native`. `npm run check:release` passes, and fails as expected when unshipped code is imported on purpose. The new-project flow (`rename` → `reset-project` → `new:feature`) is checked in CI by `.github/workflows/boilerplate.yml`. The app runs as an iOS development build on a simulator, where deep links were walked through: a link while signed out waits for sign-in and then opens, a link while signed in opens directly, and a link outside the allowlist goes home. A cold-start link was covered by unit tests only, because a development build opens its launcher on cold start; check it once in a release build. Android has not been run on an emulator yet.
-
-<!-- #endregion demo -->
 
 ## Notes
 

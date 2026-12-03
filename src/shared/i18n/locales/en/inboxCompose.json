@@ -1,0 +1,23 @@
+{
+  "title": "Inbox Compose",
+  "empty": {
+    "title": "Nothing here yet",
+    "body": "Items will appear here."
+  },
+  "to": "To",
+  "to_placeholder": "name@example.com",
+  "recipient": "Recipient",
+  "subject": "Subject",
+  "message": "Message",
+  "message_body": "Message body",
+  "message_placeholder": "Write your message",
+  "cancel": "Cancel",
+  "send": "Send",
+  "sending": "Sending…",
+  "discard_title": "Discard message?",
+  "discard_body": "Your draft will be lost.",
+  "keep_editing": "Keep editing",
+  "discard": "Discard",
+  "send_failed_title": "Could not send",
+  "send_failed_body": "Please try again."
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Inbox Compose",
+  "empty": {
+    "title": "Belum ada apa pun",
+    "body": "Item akan muncul di sini."
+  },
+  "to": "Kepada",
+  "to_placeholder": "nama@contoh.com",
+  "recipient": "Penerima",
+  "subject": "Subjek",
+  "message": "Pesan",
+  "message_body": "Isi pesan",
+  "message_placeholder": "Tulis pesanmu",
+  "cancel": "Batal",
+  "send": "Kirim",
+  "sending": "Mengirim…",
+  "discard_title": "Buang pesan?",
+  "discard_body": "Drafmu akan hilang.",
+  "keep_editing": "Lanjut menulis",
+  "discard": "Buang",
+  "send_failed_title": "Gagal mengirim",
+  "send_failed_body": "Silakan coba lagi."
+}
